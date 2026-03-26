@@ -1,6 +1,6 @@
 ## Dashboard companion for Warshawsky, Mantus, and Pang (2025), [*A New Long-Run Economic Model Basis for Projecting the Finances of the US Government*](https://www.aei.org/research-products/working-paper/a-new-long-run-economic-model-basis-for-projecting-the-finances-of-the-us-government/), and the [2026 updated projections](https://www.aei.org/economics/updated-fiscal-projections/) by Warshawsky
 
-## Please check [the interactive web app](https://ospc.shinyapps.io/wmp_dashboard_2026/) hosted on shinyapps
+## Please check [the interactive web app](https://alimelad.shinyapps.io/mpw-budgetprojection-2026/) hosted on shinyapps
 ## Dashboard developed by [Ali Melad](https://www.aei.org)
 
 ## Abstract
