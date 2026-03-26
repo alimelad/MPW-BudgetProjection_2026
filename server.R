@@ -199,9 +199,14 @@ server <- function(input, output, session) {
         paste0("alt_", values$alt_counter %% 5)
       }
 
+      # Persist latest scenario series in global storage frames
+      df_debt[[alt_num]]    <<- df_projections$debt_to_gdp
+      df_deficit[[alt_num]] <<- df_projections$deficit_to_gdp
+      df_nhe[[alt_num]]     <<- df_projections$nhe_to_gdp
+      df_welfare[[alt_num]] <<- df_projections$welfare_growth
+
       # Helper to build a long scenario frame with display labels + tooltip
       make_long <- function(df_wide, col, tooltip_col) {
-        df_wide[alt_num] <<- df_projections[[col]]
         df_wide %>%
           pivot_longer(!year, names_to = "Scenario", values_to = col) %>%
           mutate(
@@ -211,10 +216,10 @@ server <- function(input, output, session) {
           )
       }
 
-      df_debt_fig    <- make_long(df_debt,    "debt_to_gdp",    "tooltip_text_debt")
+      df_debt_fig    <- make_long(df_debt, "debt_to_gdp", "tooltip_text_debt")
       df_deficit_fig <- make_long(df_deficit, "deficit_to_gdp", "tooltip_text_deficit")
-      df_nhe_fig     <- make_long(df_nhe,     "nhe_to_gdp",     "tooltip_text_nhe")
-      df_welfare_fig <- make_long(df_welfare, "welfare_growth",  "tooltip_text_welfare")
+      df_nhe_fig     <- make_long(df_nhe, "nhe_to_gdp", "tooltip_text_nhe")
+      df_welfare_fig <- make_long(df_welfare, "welfare_growth", "tooltip_text_welfare")
 
       shape_vals <- c(baseline = 19, alt_1 = 1, alt_2 = 1, alt_3 = 1, alt_4 = 1)
 
